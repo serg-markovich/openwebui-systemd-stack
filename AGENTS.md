@@ -11,7 +11,7 @@ user service and XDG desktop launchers. Infra only: Bash, Make, Compose — no a
 - Do not invent a test framework or change the Docker-bridge → host-Ollama networking without asking.
 
 ## Commands
-- Lint (the CI gate): `make lint` (`bash -n`, `shellcheck`, `docker compose config -q`)
+- Verify (the CI gate): `make verify` (= `make lint`: `bash -n`, `shellcheck`, `docker compose config -q`)
 - Diagnostics: `make doctor` · Status / logs: `make status` / `make logs`
 - `make install`, `make start/stop/update`, `make backup/restore` touch the real system: run only when asked.
 
@@ -26,7 +26,7 @@ user service and XDG desktop launchers. Infra only: Bash, Make, Compose — no a
 - After infra changes, re-check examples in `docs/ARCHITECTURE.md`.
 
 ## Done means
-- `make lint` passes.
+- `make verify` passes.
 
 ## Context
 Read `CONTEXT.md` before planning, multi-file changes, or any task touching
@@ -39,5 +39,5 @@ After work that changes state, update §Now / §Next.
 - Docs and commits in English. Conventional Commits (`feat:`, `fix:`, `docs:`, `ci:`, `chore:`).
 - Never read, print, or commit `.env`, keys, or tokens.
 - Small, scoped changes; do not refactor unrelated code.
-- Behavior change → add or update a test; user-visible change → update docs.
+- Behavior change → add or update a test where the repo has tests; user-visible change → update docs.
 - Do not push, merge, tag, or release unless asked. Cloud/remote session: work on a branch, open a PR.

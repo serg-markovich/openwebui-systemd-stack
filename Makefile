@@ -1,6 +1,6 @@
 .DEFAULT_GOAL := help
 
-.PHONY: help install start stop restart status logs update backup restore lint doctor
+.PHONY: help install start stop restart status logs update backup restore lint verify doctor
 
 help:
 	@echo "Open WebUI systemd Stack"
@@ -77,6 +77,9 @@ lint:
 	@set -e; for f in scripts/*.sh; do bash -n "$$f"; done; echo "✅ Bash syntax OK"
 	@if command -v shellcheck >/dev/null 2>&1; then shellcheck scripts/*.sh && echo "✅ shellcheck OK"; else echo "⚠️  shellcheck not installed — skipped"; fi
 	@docker compose config -q && echo "✅ Compose config OK"
+
+# The single check for agents and CI.
+verify: lint
 
 doctor:
 	@echo "== Docker =="
