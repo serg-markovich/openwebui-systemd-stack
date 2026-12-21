@@ -1,7 +1,7 @@
 # openwebui-systemd-stack — plan
 
 ## Now (2026-12-08)
-MAINTENANCE, v1.6.0. Working stack; low activity. Default branch is `master` (CI runs on `master` only).
+MAINTENANCE, v1.6.0. Working stack; low activity.
 
 ## Next
 - [ ] Make the image tag env-driven: `OPENWEBUI_VERSION` is declared in `.env.example` but Compose ignores it, so `make update` only re-pulls the pinned tag.
@@ -11,6 +11,3 @@ MAINTENANCE, v1.6.0. Working stack; low activity. Default branch is `master` (CI
 ## Not now
 - Updating the image without a reason.
 - Changing the Docker-bridge → host-Ollama networking (works).
-
-## Open questions
-- Rename `master` → `main` for consistency with the other repos? (CI triggers would need updating.)

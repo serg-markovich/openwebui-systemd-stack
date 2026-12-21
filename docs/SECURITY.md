@@ -1,7 +1,7 @@
 # Security
 
 ## Supported Versions
-Only the latest `master` is supported. Security fixes land there; no backports.
+Only the latest `main` is supported. Security fixes land there; no backports.
 
 ## Reporting
 - Use GitHub **Security → Report a vulnerability** (private advisory).
