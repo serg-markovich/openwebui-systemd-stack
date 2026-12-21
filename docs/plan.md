@@ -1,4 +1,4 @@
-# openwebui-systemd-stack — context
+# openwebui-systemd-stack — plan
 
 ## Now (2026-12-08)
 MAINTENANCE, v1.6.0. Working stack; low activity. Default branch is `master` (CI runs on `master` only).
@@ -14,7 +14,3 @@ MAINTENANCE, v1.6.0. Working stack; low activity. Default branch is `master` (CI
 
 ## Open questions
 - Rename `master` → `main` for consistency with the other repos? (CI triggers would need updating.)
-
-## Decisions
-- Ollama binds to `0.0.0.0` and the UI port is published on `0.0.0.0`; protection relies on the host firewall (see `docs/SECURITY.md`).
-- Container has no restart policy: the systemd user unit owns the lifecycle (start on demand, battery-friendly).
